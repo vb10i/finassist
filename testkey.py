@@ -4,7 +4,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 load_dotenv()
 
 llm = ChatGoogleGenerativeAI(
-    model="gemini-4-hydrogen"
+    model="gemini-3.5-flash-lite"
 )
 
 response = llm.invoke(
