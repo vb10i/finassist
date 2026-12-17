@@ -72,7 +72,7 @@ def process_question(question):
 
     try:
         with st.spinner("FinAssist is thinking..."):
-            retriever, chain = get_rag()
+            retriever, llm_with_tools = get_rag()
 
             history = get_conversation_history()
 
@@ -81,7 +81,7 @@ def process_question(question):
                 language=st.session_state.language,
                 history=history,
                 retriever=retriever,
-                chain=chain
+                llm_with_tools=llm_with_tools
             )
 
         with st.spinner("Preparing voice response..."):

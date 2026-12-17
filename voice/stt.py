@@ -8,13 +8,14 @@ from faster_whisper import WhisperModel
 
 def load_whisper():
     return WhisperModel(
-        "base",
+        "small",
         device="cpu",
         compute_type="int8"
     )
 
 
 def transcribe_audio(audio_bytes, language, whisper):
+
     temp_path = None
 
     try:
@@ -33,7 +34,10 @@ def transcribe_audio(audio_bytes, language, whisper):
         segments, info = whisper.transcribe(
             temp_path,
             language=language,
-            vad_filter=True
+            vad_filter=False,
+            beam_size=5,
+            temperature=0,
+            condition_on_previous_text=False
         )
 
         return " ".join(

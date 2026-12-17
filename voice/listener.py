@@ -14,11 +14,12 @@ class ContinuousListener:
         self.vad = webrtcvad.Vad(2)
 
         self.completed_utterances = queue.Queue()
-        self.preroll = deque(maxlen=10)
+        self.preroll = deque(maxlen=15)
 
         self.recording = False
         self.audio_frames = []
         self.silence_frames = 0
+        self.silence_threshold = 60
 
         self.stream = None
         self.lock = threading.Lock()
@@ -52,7 +53,7 @@ class ContinuousListener:
                     self.silence_frames += 1
 
                 # 40 frames × 20 ms = 800 ms silence
-                if self.silence_frames >= 40:
+                if self.silence_frames >= self.silence_threshold:
                     if len(self.audio_frames) >= 15:
                         self.completed_utterances.put(
                             b"".join(self.audio_frames)
